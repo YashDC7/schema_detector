@@ -1,0 +1,88 @@
+table: edge_case_test
+columns:
+  customer_id:
+    sdv_dtype: id
+    semantic: id
+    pii:
+    - id
+  amount:
+    sdv_dtype: categorical
+    semantic: free_text
+    pii: []
+  balance:
+    sdv_dtype: categorical
+    semantic: free_text
+    pii: []
+  is_active:
+    sdv_dtype: categorical
+    semantic: boolean
+    pii: []
+  is_premium:
+    sdv_dtype: categorical
+    semantic: boolean
+    pii: []
+  has_insurance:
+    sdv_dtype: categorical
+    semantic: boolean
+    pii: []
+  is_verified:
+    sdv_dtype: categorical
+    semantic: boolean
+    pii: []
+  created_date:
+    sdv_dtype: datetime
+    semantic: datetime
+    pii: []
+  last_login:
+    sdv_dtype: datetime
+    semantic: datetime
+    pii:
+    - phone
+  birth_date:
+    sdv_dtype: categorical
+    semantic: datetime
+    pii:
+    - phone
+    - card
+  merchant_name:
+    sdv_dtype: categorical
+    semantic: free_text
+    pii: []
+  category:
+    sdv_dtype: categorical
+    semantic: categorical
+    pii: []
+  email:
+    sdv_dtype: email
+    semantic: free_text
+    pii:
+    - email
+  phone:
+    sdv_dtype: categorical
+    semantic: free_text
+    pii:
+    - phone
+  ssn:
+    sdv_dtype: ssn
+    semantic: free_text
+    pii:
+    - phone
+    - card
+    - ssn
+  score:
+    sdv_dtype: numerical
+    semantic: numerical
+    pii: []
+  is_fraud:
+    sdv_dtype: categorical
+    semantic: categorical
+    pii: []
+    role: target
+meta:
+  source_path: data/edge_case_data.csv
+  rows_profiled: 1000
+  target: is_fraud
+  detectors:
+  - SDV.detect_from_dataframe
+  - custom_rules
+  - regex_pii

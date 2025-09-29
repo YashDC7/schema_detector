@@ -1,0 +1,63 @@
+table: credit_card_tx
+columns:
+  transaction_id:
+    sdv_dtype: id
+    semantic: free_text
+    pii: []
+  customer_id:
+    sdv_dtype: id
+    semantic: numerical
+    pii: []
+  amount:
+    sdv_dtype: numerical
+    semantic: numerical
+    pii: []
+  merchant_category:
+    sdv_dtype: categorical
+    semantic: categorical
+    pii: []
+  is_weekend:
+    sdv_dtype: categorical
+    semantic: boolean
+    pii: []
+  payment_method:
+    sdv_dtype: categorical
+    semantic: categorical
+    pii: []
+  customer_email:
+    sdv_dtype: email
+    semantic: free_text
+    pii:
+    - email
+  phone_number:
+    sdv_dtype: phone_number
+    semantic: free_text
+    pii:
+    - phone
+  transaction_date:
+    sdv_dtype: datetime
+    semantic: datetime
+    pii:
+    - phone
+    - card
+  is_fraud:
+    sdv_dtype: categorical
+    semantic: categorical
+    pii: []
+    role: target
+  credit_score:
+    sdv_dtype: numerical
+    semantic: numerical
+    pii: []
+  account_age_days:
+    sdv_dtype: numerical
+    semantic: numerical
+    pii: []
+meta:
+  source_path: data/sample_credit_data.csv
+  rows_profiled: 1000
+  target: is_fraud
+  detectors:
+  - SDV.detect_from_dataframe
+  - custom_rules
+  - regex_pii

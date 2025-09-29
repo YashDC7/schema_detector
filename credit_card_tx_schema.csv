@@ -1,0 +1,13 @@
+column,sdv_dtype,semantic,pii_tags,role
+transaction_id,id,free_text,,
+customer_id,id,numerical,,
+amount,numerical,numerical,,
+merchant_category,categorical,categorical,,
+is_weekend,categorical,boolean,,
+payment_method,categorical,categorical,,
+customer_email,email,free_text,email,
+phone_number,phone_number,free_text,phone,
+transaction_date,datetime,datetime,"phone,card",
+is_fraud,categorical,categorical,,target
+credit_score,numerical,numerical,,
+account_age_days,numerical,numerical,,
